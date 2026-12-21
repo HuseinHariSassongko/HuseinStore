@@ -11,7 +11,7 @@ Website top up game full stack dengan login Admin dan User. Pembeli memilih game
 - Registrasi, masuk, keluar, ubah nama, dan ganti kata sandi pembeli.
 - Pesanan pembeli: instruksi transfer, tombol "Saya sudah transfer", pembatalan dengan dialog konfirmasi, dan riwayat status.
 - Panel admin: ringkasan angka nyata dari basis data, daftar dan filter pesanan, pencarian, verifikasi, proses, selesai, tolak dengan alasan, kelola game dan nominal, pengaturan rekening, daftar pengguna.
-- Tampilan hitam putih dengan latar animasi 3D bertema game (stik kontrol, dadu, koin, permata, piala, dan petir yang mengambang serta berputar pelan di atas lantai grid perspektif) yang berhenti otomatis saat pengguna memilih gerakan minimal, tema terang dan gelap yang tersimpan di perangkat, navigasi mobile, serta halaman error 403, 404, dan 500 yang ramah.
+- Tampilan hitam putih dengan latar video bertema game yang dipadukan selubung warna tema, plus animasi halus yang berhenti otomatis saat pengguna memilih gerakan minimal, tema terang dan gelap yang tersimpan di perangkat, navigasi mobile, serta halaman error 403, 404, dan 500 yang ramah.
 - Keamanan dasar: kata sandi di-hash bcrypt, sesi disimpan sebagai hash di server, CSRF double submit, header keamanan dan CSP, pembatasan percobaan masuk.
 
 ## Teknologi
@@ -119,11 +119,12 @@ src/
   routes/admin.js      Rute panel admin
   views/               Template EJS (publik, admin, partial)
 public/
-  css/app.css          Sistem desain hitam putih, latar animasi, tema terang dan gelap, responsif
+  css/app.css          Sistem desain hitam putih, latar video, tema terang dan gelap, responsif
   js/theme.js          Penerap tema sebelum render
   js/app.js            Toggle tema, menu mobile, ringkasan, dialog, status tombol
   fonts/               Font Instrument Sans dan Instrument Serif
   favicon.svg
+  video/               Video latar beranda
 scripts/e2e.mjs        Pengujian Playwright
 scripts/db-info.mjs    Ringkasan basis data (npm run db:info)
 ```

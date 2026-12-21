@@ -235,25 +235,36 @@ async function main() {
     check('tema awal terang', (await page.getAttribute('html', 'data-theme')) === 'light');
     await noOverflow(page, 'beranda desktop');
     await minTargets(page, 'beranda desktop');
-    const sceneAnim = await page.evaluate(() => {
-      const el = document.querySelector('.bg-wash-a');
-      return el ? getComputedStyle(el).animationName : '';
-    });
-    check('animasi latar aktif di beranda', sceneAnim === 'bg-drift-a', sceneAnim);
-    const scene3d = await page.evaluate(() => {
-      const inner = document.querySelector('.bg-obj-gamepad .bg-obj-inner');
-      const floor = document.querySelector('.bg-floor');
+    const videoInfo = await page.evaluate(async () => {
+      const v = document.querySelector('[data-bg-video]');
+      if (!v) return { missing: true };
+      if (v.readyState < 2) {
+        await new Promise((resolve) => {
+          const done = () => resolve();
+          v.addEventListener('loadeddata', done, { once: true });
+          setTimeout(done, 8000);
+        });
+      }
       return {
-        objs: document.querySelectorAll('.bg-obj').length,
-        svgs: document.querySelectorAll('.bg-obj svg').length,
-        tilt: inner ? getComputedStyle(inner).animationName : '',
-        floor: floor ? getComputedStyle(floor, '::before').animationName : '',
-        color: getComputedStyle(document.querySelector('.bg-obj-gamepad')).color,
+        src: v.currentSrc || (v.querySelector('source') ? v.querySelector('source').src : ''),
+        muted: v.muted,
+        loop: v.loop,
+        inline: v.playsInline,
+        w: v.videoWidth,
+        h: v.videoHeight,
+        paused: v.paused,
+        fit: getComputedStyle(v).objectFit,
+        fixed: getComputedStyle(document.querySelector('.bg-scene')).position,
       };
     });
-    check('enam objek game 3D tampil di latar', scene3d.objs === 6 && scene3d.svgs === 6, JSON.stringify(scene3d));
-    check('objek 3D dan lantai grid beranimasi', scene3d.tilt === 'bg-tilt' && scene3d.floor === 'bg-grid-run', `${scene3d.tilt} / ${scene3d.floor}`);
-    check('warna objek latar mengikuti tinta mode terang', scene3d.color === 'rgb(11, 11, 11)', scene3d.color);
+    check('video latar tampil dan berjalan', !videoInfo.missing && videoInfo.src.endsWith('/static/video/background.mp4') && videoInfo.w > 0 && videoInfo.h > 0 && !videoInfo.paused, JSON.stringify(videoInfo));
+    check('video latar tanpa suara, berulang, dan inline', videoInfo.muted && videoInfo.loop && videoInfo.inline, JSON.stringify(videoInfo));
+    check('video latar memenuhi layar', videoInfo.fit === 'cover' && videoInfo.fixed === 'fixed', `${videoInfo.fit} / ${videoInfo.fixed}`);
+    const sceneStyle = await page.evaluate(() => ({
+      veil: getComputedStyle(document.querySelector('.bg-veil')).backgroundColor,
+      filter: getComputedStyle(document.querySelector('.bg-video')).filter,
+    }));
+    check('selubung video memakai warna tema terang', sceneStyle.veil === 'rgb(245, 245, 242)' && sceneStyle.filter.includes('grayscale(1)'), JSON.stringify(sceneStyle));
 
     await page.click('[data-theme-toggle]');
     check('toggle tema mengubah ke gelap', (await page.getAttribute('html', 'data-theme')) === 'dark');
@@ -268,8 +279,8 @@ async function main() {
       return { accent: hex('--accent'), ink: hex('--ink'), bg: hex('--bg') };
     });
     check('palet mode gelap hitam putih tanpa aksen warna', /^#f5f5f0$/i.test(darkIsNeutral.accent) && /^#080808$/i.test(darkIsNeutral.bg), JSON.stringify(darkIsNeutral));
-    const darkObjColor = await page.evaluate(() => getComputedStyle(document.querySelector('.bg-obj-gamepad')).color);
-    check('warna objek latar mengikuti tinta mode gelap', darkObjColor === 'rgb(245, 245, 240)', darkObjColor);
+    const darkVeil = await page.evaluate(() => getComputedStyle(document.querySelector('.bg-veil')).backgroundColor);
+    check('selubung video mengikuti tema gelap', darkVeil === 'rgb(8, 8, 8)', darkVeil);
     check('label tombol tema sesuai mode gelap', (await page.getAttribute('[data-theme-toggle]', 'aria-label')) === 'Ganti ke mode terang');
     await page.reload({ waitUntil: 'load' });
     check('tema gelap bertahan setelah muat ulang', (await page.getAttribute('html', 'data-theme')) === 'dark');
@@ -686,17 +697,13 @@ async function main() {
     const rmCtx = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce', colorScheme: 'light' });
     const rm = watch(await rmCtx.newPage(), 'reduced');
     await goto(rm, '/');
-    const anim = await rm.evaluate(() => {
-      const out = {};
-      ['.bg-wash-a', '.bg-wash-b', '.bg-obj-gamepad', '.bg-obj-inner', '.bg-spark-1'].forEach((sel) => {
-        const el = document.querySelector(sel);
-        out[sel] = el ? getComputedStyle(el).animationName : 'missing';
-      });
-      const floor = document.querySelector('.bg-floor');
-      out['.bg-floor::before'] = floor ? getComputedStyle(floor, '::before').animationName : 'missing';
-      return out;
+    const rmState = await rm.evaluate(async () => {
+      const v = document.querySelector('[data-bg-video]');
+      if (!v) return { missing: true };
+      await new Promise((resolve) => setTimeout(resolve, 300));
+      return { paused: v.paused, display: getComputedStyle(v).display };
     });
-    check('animasi latar nonaktif saat reduced motion', Object.values(anim).every((v) => v === 'none'), JSON.stringify(anim));
+    check('video latar nonaktif saat reduced motion', !rmState.missing && rmState.paused && rmState.display === 'none', JSON.stringify(rmState));
     await rmCtx.close();
   });
 

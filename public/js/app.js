@@ -158,6 +158,27 @@
     button.textContent = label;
   });
 
+  var bgVideo = document.querySelector('[data-bg-video]');
+  if (bgVideo) {
+    var motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var syncVideo = function () {
+      if (motionQuery.matches) {
+        bgVideo.pause();
+        bgVideo.removeAttribute('autoplay');
+      } else {
+        bgVideo.setAttribute('autoplay', '');
+        var attempt = bgVideo.play();
+        if (attempt && typeof attempt.catch === 'function') attempt.catch(function () {});
+      }
+    };
+    syncVideo();
+    if (typeof motionQuery.addEventListener === 'function') {
+      motionQuery.addEventListener('change', syncVideo);
+    } else if (typeof motionQuery.addListener === 'function') {
+      motionQuery.addListener(syncVideo);
+    }
+  }
+
   window.addEventListener('pageshow', function (event) {
     if (!event.persisted) return;
     var busy = document.querySelectorAll('form[data-submitting="1"]');

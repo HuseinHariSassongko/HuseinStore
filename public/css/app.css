@@ -138,7 +138,7 @@ body {
   color: var(--bg);
 }
 
-/* ---------- Animated 3D game backdrop ---------- */
+/* ---------- Video backdrop ---------- */
 
 .bg-scene {
   position: fixed;
@@ -147,312 +147,53 @@ body {
   overflow: hidden;
   pointer-events: none;
   background: var(--bg);
-  color: var(--ink);
-  perspective: 1500px;
 }
 
-.bg-wash {
+.bg-video {
   position: absolute;
-  border-radius: 50%;
-  background: radial-gradient(circle at center, color-mix(in srgb, var(--ink) 12%, transparent) 0%, transparent 68%);
-  will-change: transform;
-}
-
-.bg-wash-a {
-  top: -30vmax;
-  right: -18vmax;
-  width: 72vmax;
-  height: 72vmax;
-  animation: bg-drift-a 28s ease-in-out infinite alternate;
-}
-
-.bg-wash-b {
-  bottom: -30vmax;
-  left: -18vmax;
-  width: 64vmax;
-  height: 64vmax;
-  opacity: 0.75;
-  animation: bg-drift-b 34s ease-in-out infinite alternate;
-}
-
-.bg-floor {
-  position: absolute;
-  left: -35%;
-  right: -35%;
-  bottom: -8vh;
-  height: 62vh;
-  overflow: hidden;
-  color: var(--ink);
-  opacity: 0.17;
-  transform-origin: 50% 100%;
-  transform: perspective(760px) rotateX(68deg);
-  -webkit-mask-image: linear-gradient(to top, #000 0%, #000 45%, transparent 96%);
-  mask-image: linear-gradient(to top, #000 0%, #000 45%, transparent 96%);
-}
-
-.bg-floor::before {
-  content: "";
-  position: absolute;
-  inset: -72px 0 0 0;
-  background-image:
-    linear-gradient(to right, currentColor 1.5px, transparent 1.5px),
-    linear-gradient(to bottom, currentColor 1.5px, transparent 1.5px);
-  background-size: 72px 72px;
-  animation: bg-grid-run 3.8s linear infinite;
-  will-change: transform;
-}
-
-.bg-obj {
-  position: absolute;
-  display: block;
-  width: var(--sz, 120px);
-  color: var(--ink);
-  opacity: min(1, calc(var(--op, 0.4) * 1.24));
-  transform-style: preserve-3d;
-  animation: bg-bob var(--bob, 10s) ease-in-out var(--delay, 0s) infinite alternate;
-  will-change: transform;
-}
-
-.bg-obj-inner {
-  display: block;
-  transform-style: preserve-3d;
-  animation: bg-tilt var(--tilt, 12s) ease-in-out var(--delay, 0s) infinite alternate;
-  will-change: transform;
-}
-
-.bg-obj svg {
-  display: block;
+  inset: 0;
   width: 100%;
-  height: auto;
-  overflow: visible;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.6;
+  filter: grayscale(1) contrast(1.06) brightness(1.02);
 }
 
-.bg-obj-gamepad {
-  top: 12vh;
-  right: 2.5vw;
-  --sz: 250px;
-  --op: 0.6;
-  --bob: 10.5s;
-  --tilt: 13s;
-  --delay: -2s;
-}
-
-.bg-obj-gem {
-  top: 32vh;
-  right: 21vw;
-  --sz: 118px;
-  --op: 0.55;
-  --bob: 9s;
-  --tilt: 14s;
-  --delay: -5s;
-}
-
-.bg-obj-coin {
-  top: 50vh;
-  right: 6.5vw;
-  --sz: 122px;
-  --op: 0.5;
-  --bob: 11s;
-  --tilt: 10s;
-  --delay: -7s;
-}
-
-.bg-obj-dice {
-  top: 58vh;
-  left: 1.5vw;
-  --sz: 118px;
-  --op: 0.45;
-  --bob: 12s;
-  --tilt: 12s;
-  --delay: -4s;
-}
-
-.bg-obj-trophy {
-  top: 6vh;
-  right: 27vw;
-  --sz: 100px;
-  --op: 0.4;
-  --bob: 9.5s;
-  --tilt: 11s;
-  --delay: -3s;
-}
-
-.bg-obj-bolt {
-  top: 16vh;
-  left: 1.2vw;
-  --sz: 78px;
-  --op: 0.45;
-  --bob: 8.5s;
-  --tilt: 15s;
-  --delay: -6s;
-}
-
-.bg-spark {
+.bg-veil {
   position: absolute;
-  width: 10px;
-  height: 10px;
-  border: 1.5px solid currentColor;
-  border-radius: 2px;
-  opacity: 0.35;
-  animation: bg-float 12s ease-in-out infinite;
-  will-change: transform;
+  inset: 0;
+  background: var(--bg);
+  opacity: 0.7;
 }
 
-.bg-spark-1 {
-  left: 42%;
-  top: 9%;
-  animation-delay: -1s;
+.bg-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 90% at 50% 0%, transparent 38%, color-mix(in srgb, var(--ink) 14%, transparent) 100%);
+  opacity: 0.55;
 }
 
-.bg-spark-2 {
-  left: 60%;
-  top: 20%;
-  width: 7px;
-  height: 7px;
-  animation-delay: -4s;
-  animation-duration: 14s;
-}
-
-.bg-spark-3 {
-  left: 76%;
-  top: 74%;
-  width: 8px;
-  height: 8px;
-  animation-delay: -6s;
-  animation-duration: 13s;
-}
-
-.bg-spark-4 {
-  left: 8%;
-  top: 78%;
-  width: 6px;
-  height: 6px;
-  animation-delay: -9s;
-  animation-duration: 15s;
-}
-
-.bg-spark-5 {
-  left: 88%;
-  top: 66%;
-  width: 9px;
-  height: 9px;
-  animation-delay: -3s;
-  animation-duration: 11s;
-}
-
-.bg-spark-6 {
-  left: 92%;
-  top: 30%;
-  width: 6px;
-  height: 6px;
-  animation-delay: -7s;
-  animation-duration: 16s;
-}
-
-[data-theme="dark"] .bg-wash {
-  background: radial-gradient(circle at center, color-mix(in srgb, var(--ink) 9%, transparent) 0%, transparent 68%);
-}
-
-[data-theme="dark"] .bg-obj {
-  opacity: calc(var(--op, 0.4) * 0.82);
-}
-
-[data-theme="dark"] .bg-floor {
-  opacity: 0.2;
-}
-
-[data-theme="light"] .bg-spark {
+[data-theme="dark"] .bg-video {
   opacity: 0.5;
+  filter: grayscale(1) contrast(1.12) brightness(0.9);
 }
 
-@keyframes bg-drift-a {
-  from {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  to {
-    transform: translate3d(-11vmax, 9vmax, 0) scale(1.12);
-  }
+[data-theme="dark"] .bg-veil {
+  opacity: 0.62;
 }
 
-@keyframes bg-drift-b {
-  from {
-    transform: translate3d(0, 0, 0) scale(1.06);
-  }
-  to {
-    transform: translate3d(9vmax, -8vmax, 0) scale(0.94);
-  }
+[data-theme="light"] .bg-vignette {
+  display: none;
 }
 
-@keyframes bg-grid-run {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(0, 72px, 0);
-  }
-}
-
-@keyframes bg-bob {
-  from {
-    transform: translate3d(0, -12px, 0);
-  }
-  to {
-    transform: translate3d(0, 14px, 0);
-  }
-}
-
-@keyframes bg-tilt {
-  from {
-    transform: rotateY(-22deg) rotateX(8deg) rotateZ(-3deg);
-  }
-  to {
-    transform: rotateY(22deg) rotateX(-6deg) rotateZ(3deg);
-  }
-}
-
-@keyframes bg-float {
-  0%,
-  100% {
-    transform: translate3d(0, 14px, 0) rotate(18deg);
-    opacity: 0.12;
-  }
-  50% {
-    transform: translate3d(6px, -22px, 0) rotate(108deg);
-    opacity: 0.42;
-  }
+[data-theme="dark"] .bg-vignette {
+  opacity: 0.7;
 }
 
 @media (max-width: 760px) {
-  .bg-obj-trophy,
-  .bg-obj-dice,
-  .bg-obj-bolt,
-  .bg-obj-gem,
-  .bg-spark-1,
-  .bg-spark-2,
-  .bg-spark-5,
-  .bg-spark-6 {
-    display: none;
-  }
-
-  .bg-obj-gamepad {
-    top: 74px;
-    right: -64px;
-    --sz: 200px;
-    --op: 0.26;
-  }
-
-  .bg-obj-coin {
-    top: auto;
-    bottom: 10vh;
-    right: -32px;
-    --sz: 110px;
-    --op: 0.32;
-  }
-
-  .bg-floor {
-    height: 40vh;
-    bottom: -8vh;
-    opacity: 0.07;
+  .bg-veil {
+    opacity: 0.74;
   }
 }
 
@@ -3107,14 +2848,7 @@ input[type="radio"] {
     animation-iteration-count: 1 !important;
   }
 
-  .bg-wash,
-  .bg-obj,
-  .bg-obj-inner,
-  .bg-spark {
-    animation: none !important;
-  }
-
-  .bg-floor::before {
-    animation: none !important;
+  .bg-video {
+    display: none;
   }
 }
