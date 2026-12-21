@@ -23,6 +23,16 @@ if (fs.existsSync(coversDir)) {
   }
 }
 
+const assetVersion = ['css/app.css', 'js/theme.js', 'js/app.js']
+  .map((file) => {
+    try {
+      return Math.floor(fs.statSync(path.join(config.rootDir, 'public', file)).mtimeMs).toString(36);
+    } catch {
+      return '0';
+    }
+  })
+  .join('.');
+
 app.disable('x-powered-by');
 app.set('view engine', 'ejs');
 app.set('views', path.join(config.rootDir, 'src', 'views'));
@@ -66,6 +76,7 @@ app.use((req, res, next) => {
   res.locals.currentPath = req.path;
   res.locals.flash = flashFromQuery(req.query);
   res.locals.storeName = config.storeName;
+  res.locals.assetVer = assetVersion;
   res.locals.year = new Date().getFullYear();
   res.locals.rupiah = rupiah;
   res.locals.formatDate = formatDate;

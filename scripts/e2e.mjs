@@ -233,6 +233,11 @@ async function main() {
     }
     check('tujuh berkas logo game dapat dimuat', coverStatuses.every((s) => s.endsWith(':200:true')), coverStatuses.join(' '));
     check('tema awal terang', (await page.getAttribute('html', 'data-theme')) === 'light');
+    const assetLinks = await page.evaluate(() => ({
+      css: document.querySelector('link[rel="stylesheet"]') ? document.querySelector('link[rel="stylesheet"]').getAttribute('href') : '',
+      js: Array.prototype.map.call(document.querySelectorAll('script[src]'), (el) => el.getAttribute('src')).join(' '),
+    }));
+    check('aset statis memakai versi cache', /^\/static\/css\/app\.css\?v=.+/.test(assetLinks.css) && assetLinks.js.includes('/static/js/theme.js?v=') && assetLinks.js.includes('/static/js/app.js?v='), JSON.stringify(assetLinks));
     await noOverflow(page, 'beranda desktop');
     await minTargets(page, 'beranda desktop');
     const videoInfo = await page.evaluate(async () => {
@@ -262,9 +267,10 @@ async function main() {
     check('video latar memenuhi layar', videoInfo.fit === 'cover' && videoInfo.fixed === 'fixed', `${videoInfo.fit} / ${videoInfo.fixed}`);
     const sceneStyle = await page.evaluate(() => ({
       veil: getComputedStyle(document.querySelector('.bg-veil')).backgroundColor,
+      veilOpacity: Number(getComputedStyle(document.querySelector('.bg-veil')).opacity),
       filter: getComputedStyle(document.querySelector('.bg-video')).filter,
     }));
-    check('selubung video memakai warna tema terang', sceneStyle.veil === 'rgb(245, 245, 242)' && sceneStyle.filter.includes('grayscale(1)'), JSON.stringify(sceneStyle));
+    check('selubung video memakai warna tema terang', sceneStyle.veil === 'rgb(245, 245, 242)' && sceneStyle.filter.includes('grayscale(1)') && sceneStyle.veilOpacity >= 0.75, JSON.stringify(sceneStyle));
 
     await page.click('[data-theme-toggle]');
     check('toggle tema mengubah ke gelap', (await page.getAttribute('html', 'data-theme')) === 'dark');
