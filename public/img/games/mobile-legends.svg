@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+  <g fill="#fff">
+    <circle cx="160" cy="90" r="76" fill-opacity=".07"/>
+    <path d="M16 158 L112 96 M304 158 L208 96" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="3" stroke-dasharray="10 10"/>
+    <path d="M128 62 C98 66 74 82 62 108 C84 98 108 94 134 96 Z" fill-opacity=".5"/>
+    <path d="M192 62 C222 66 246 82 258 108 C236 98 212 94 186 96 Z" fill-opacity=".5"/>
+    <path d="M132 78 C112 80 98 86 88 96 C102 92 118 90 134 92 Z" fill-opacity=".85"/>
+    <path d="M188 78 C208 80 222 86 232 96 C218 92 202 90 186 92 Z" fill-opacity=".85"/>
+    <polygon points="160,24 202,66 186,128 160,152 134,128 118,66" fill-opacity=".18" stroke="#fff" stroke-opacity=".95" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="160,24 160,152 134,128 118,66" fill-opacity=".45"/>
+    <polygon points="160,24 118,66 142,84 160,60" fill-opacity=".9"/>
+    <polygon points="118,66 134,128 148,100 142,84" fill-opacity=".65"/>
+    <polygon points="202,66 186,128 172,100 178,84" fill-opacity=".35"/>
+    <path d="M142 84 L160 60 L178 84 M148 100 L160 60 L172 100 M134 128 L148 100 L160 152 L172 100 L186 128" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="3" stroke-linejoin="round"/>
+    <polygon points="98,40 100,48 108,50 100,52 98,60 96,52 88,50 96,48" fill-opacity=".9"/>
+    <polygon points="228,128 230,134 236,136 230,138 228,144 226,138 220,136 226,134" fill-opacity=".8"/>
+    <circle cx="102" cy="132" r="4" fill-opacity=".7"/>
+  </g>
+</svg>

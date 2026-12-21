@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+  <g fill="#fff">
+    <circle cx="160" cy="96" r="74" fill-opacity=".07"/>
+    <path d="M36 128 h44 a10 10 0 0 0 0 -20 h-6 a16 16 0 0 0 -30 4 a9 9 0 0 0 -8 16 Z" fill-opacity=".35"/>
+    <path d="M228 52 h40 a9 9 0 0 0 1 -18 h-5 a14 14 0 0 0 -27 4 a7 7 0 0 0 -9 14 Z" fill-opacity=".22"/>
+    <path d="M92 66 C108 26 212 26 228 66 C204 54 116 54 92 66 Z" fill-opacity=".85" stroke="#fff" stroke-opacity=".95" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M116 36 C112 46 106 56 100 64 M160 32 V56 M204 36 C208 46 214 56 220 64" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="3"/>
+    <path d="M100 64 L136 104 M220 64 L184 104 M128 62 L146 104 M192 62 L174 104" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="2.5"/>
+    <rect x="128" y="100" width="64" height="52" rx="5" fill-opacity=".27" stroke="#fff" stroke-opacity=".95" stroke-width="4"/>
+    <path d="M128 118 H192 M128 134 H192 M146 100 V152 M174 100 V152" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3"/>
+    <rect x="150" y="118" width="20" height="28" rx="3" fill-opacity=".9"/>
+    <path d="M54 166 H118 M202 166 H266" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
+    <polygon points="256,94 258,101 265,103 258,105 256,112 254,105 247,103 254,101" fill-opacity=".85"/>
+  </g>
+</svg>

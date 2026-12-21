@@ -1,0 +1,117 @@
+<%- include('partials/head', { title }) %>
+<%- include('partials/header') %>
+<main id="konten" class="site-main">
+  <section class="hero">
+    <div class="container hero-inner">
+      <p class="kicker">Top up game, transfer manual, diverifikasi admin</p>
+      <h1 class="display">Isi saldo game, lanjut main tanpa jeda.</h1>
+      <p class="lede">Pilih game, tentukan nominal, masukkan ID akun, lalu transfer sesuai tagihan. Admin memeriksa pembayaran dan memproses pesananmu satu per satu.</p>
+      <form class="search" action="/" method="get" role="search" aria-label="Cari game">
+        <% if (category) { %><input type="hidden" name="category" value="<%= category %>"><% } %>
+        <label class="field-label" for="search-q">Cari game, penerbit, atau mata uang</label>
+        <div class="search-row">
+          <input class="input search-input" id="search-q" name="q" type="search" value="<%= q %>" placeholder="Contoh: Mobile Legends atau Diamond" autocomplete="off" maxlength="60">
+          <button class="button button-primary" type="submit">Cari game</button>
+        </div>
+      </form>
+      <ul class="hero-facts" aria-label="Ringkasan katalog">
+        <li><strong><%= totalGames %></strong> game aktif</li>
+        <li><strong><%= categories.length %></strong> kategori</li>
+        <li><strong>Manual</strong> verifikasi admin</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="flow" aria-labelledby="flow-title">
+    <div class="container">
+      <div class="flow-card ticket">
+        <h2 id="flow-title" class="flow-title">Empat langkah pesanan</h2>
+        <ol class="flow-list">
+          <li>
+            <span class="flow-step">Pilih</span>
+            <p>Buka game, pilih nominal, lalu isi ID akun.</p>
+          </li>
+          <li>
+            <span class="flow-step">Transfer</span>
+            <p>Ikuti instruksi rekening di halaman pesanan.</p>
+          </li>
+          <li>
+            <span class="flow-step">Lapor</span>
+            <p>Tekan "Saya sudah transfer" setelah membayar.</p>
+          </li>
+          <li>
+            <span class="flow-step">Verifikasi</span>
+            <p>Admin cek mutasi, proses pesanan, lalu tandai selesai.</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="catalog" id="katalog" aria-labelledby="catalog-title">
+    <div class="container">
+      <%- include('partials/flash') %>
+      <div class="section-head">
+        <div>
+          <h2 id="catalog-title" class="section-title">Katalog game</h2>
+          <p class="section-note">
+            <% if (q) { %>Hasil pencarian untuk "<%= q %>"<% if (category) { %> di kategori <%= category %><% } %>: <%= games.length %> game. <% } else if (category) { %>Kategori <%= category %>: <%= games.length %> game. <% } else { %><%= games.length %> game siap diisi ulang. <% } %>Harga di katalog ini data contoh, bukan harga resmi penerbit.
+          </p>
+        </div>
+        <% if (hasFilter) { %>
+          <a class="button button-ghost" href="/#katalog">Hapus filter</a>
+        <% } %>
+      </div>
+
+      <% if (categories.length > 0) { %>
+      <nav class="chips" aria-label="Filter kategori">
+        <a class="chip <%= !category ? 'is-active' : '' %>" href="/<%= qs({ q }) %>#katalog" <%= !category ? 'aria-current="true"' : '' %>>Semua <span class="chip-count"><%= totalGames %></span></a>
+        <% categories.forEach(function (c) { %>
+          <a class="chip <%= category === c.category ? 'is-active' : '' %>" href="/<%= qs({ q, category: c.category }) %>#katalog" <%= category === c.category ? 'aria-current="true"' : '' %>><%= c.category %> <span class="chip-count"><%= c.n %></span></a>
+        <% }) %>
+      </nav>
+      <% } %>
+
+      <% if (games.length > 0) { %>
+      <ul class="game-grid">
+        <% games.forEach(function (g) { var coverImg = coverImage(g.slug); var cover = hasCover(g.slug); %>
+        <li>
+          <a class="game-card" href="/game/<%= g.slug %>">
+            <div class="game-cover <%= coverImg ? 'cover-' + g.slug : (cover ? 'cover-' + g.slug : 'game-cover-fallback tint-' + ((g.id % 3) + 1)) %>">
+              <% if (coverImg) { %>
+                <img class="game-cover-img" src="<%= coverImg %>" alt="" loading="lazy" decoding="async">
+              <% } else if (cover) { %>
+                <span class="game-cover-art" aria-hidden="true"></span>
+              <% } else { %>
+                <span class="monogram monogram-lg" aria-hidden="true"><%= initials(g.name) %></span>
+              <% } %>
+              <span class="tag"><%= g.category %></span>
+            </div>
+            <div class="game-card-body">
+              <p class="game-publisher"><%= g.publisher %></p>
+              <h3 class="game-name"><%= g.name %></h3>
+              <p class="game-desc"><%= g.description %></p>
+            </div>
+            <div class="game-card-foot">
+              <span class="game-price"><span class="price-label">Mulai</span> <strong><%= rupiah(g.min_price) %></strong></span>
+              <span class="game-count"><%= g.item_count %> nominal</span>
+            </div>
+          </a>
+        </li>
+        <% }) %>
+      </ul>
+      <% } else { %>
+      <div class="empty">
+        <h3 class="empty-title"><%= hasFilter ? 'Tidak ada game yang cocok' : 'Katalog masih kosong' %></h3>
+        <% if (hasFilter) { %>
+          <p>Coba kata kunci lain atau hapus filter untuk melihat semua game.</p>
+          <a class="button button-primary" href="/#katalog">Lihat semua game</a>
+        <% } else { %>
+          <p>Admin belum menambahkan game aktif dengan nominal. Silakan kembali lagi nanti.</p>
+        <% } %>
+      </div>
+      <% } %>
+    </div>
+  </section>
+</main>
+<%- include('partials/footer') %>

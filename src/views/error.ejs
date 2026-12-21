@@ -1,0 +1,13 @@
+<%- include('partials/head', { title }) %>
+<%- include('partials/header') %>
+<main id="konten" class="site-main">
+  <div class="container narrow">
+    <div class="error-card card ticket">
+      <p class="error-code" aria-hidden="true"><%= code %></p>
+      <h1 class="title-xl"><%= heading %></h1>
+      <p class="lede"><%= message %></p>
+      <a class="button button-primary" href="<%= backHref || '/' %>"><%= backLabel || 'Kembali ke beranda' %></a>
+    </div>
+  </div>
+</main>
+<%- include('partials/footer') %>

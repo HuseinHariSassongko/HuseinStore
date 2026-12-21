@@ -1,0 +1,48 @@
+<%- include('../partials/head', { title }) %>
+<%- include('../partials/header') %>
+<main id="konten" class="site-main">
+  <div class="container narrow-wide">
+    <%- include('../partials/flash') %>
+    <header class="page-head">
+      <div>
+        <p class="kicker">Panel admin</p>
+        <h1 class="title-xl">Pengaturan pembayaran</h1>
+        <p class="lede">Rekening tujuan transfer yang ditampilkan ke pembeli di halaman pesanan berstatus menunggu pembayaran.</p>
+      </div>
+    </header>
+
+    <%- include('../partials/admin-nav') %>
+
+    <% if (payment.isSample) { %>
+    <div class="notice notice-warn" role="status">
+      <p><strong>Rekening ini masih data contoh.</strong> Selama belum diganti, pembeli melihat peringatan di halaman pesanan. Isi rekening toko yang sebenarnya lalu simpan.</p>
+    </div>
+    <% } %>
+
+    <form class="card form-card" action="/admin/settings" method="post" data-pending-label="Menyimpan...">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <div class="field-grid">
+        <div class="field">
+          <label class="field-label" for="bank_name">Nama bank atau e-wallet</label>
+          <input class="input" id="bank_name" name="bank_name" type="text" value="<%= payment.bankName %>" required maxlength="60" placeholder="Contoh: Bank BCA">
+        </div>
+        <div class="field">
+          <label class="field-label" for="account_number">Nomor rekening</label>
+          <input class="input" id="account_number" name="account_number" type="text" value="<%= payment.accountNumber %>" required maxlength="40" inputmode="numeric" placeholder="Contoh: 1234567890" aria-describedby="account-number-hint">
+          <p class="field-hint" id="account-number-hint">Angka, spasi, titik, strip, atau tanda plus. Tanpa huruf.</p>
+        </div>
+        <div class="field">
+          <label class="field-label" for="account_holder">Atas nama</label>
+          <input class="input" id="account_holder" name="account_holder" type="text" value="<%= payment.accountHolder %>" required maxlength="80" placeholder="Nama pemilik rekening">
+        </div>
+      </div>
+      <div class="field">
+        <label class="field-label" for="note">Catatan untuk pembeli (opsional)</label>
+        <textarea class="input textarea" id="note" name="note" rows="3" maxlength="300" placeholder="Contoh: Sertakan kode pesanan di berita transfer."><%= payment.note %></textarea>
+        <p class="field-hint">Maksimal 300 karakter. Tampil di bawah nomor rekening.</p>
+      </div>
+      <button class="button button-primary" type="submit">Simpan pengaturan</button>
+    </form>
+  </div>
+</main>
+<%- include('../partials/footer') %>

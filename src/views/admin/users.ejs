@@ -1,0 +1,53 @@
+<%- include('../partials/head', { title }) %>
+<%- include('../partials/header') %>
+<main id="konten" class="site-main">
+  <div class="container">
+    <%- include('../partials/flash') %>
+    <header class="page-head">
+      <div>
+        <p class="kicker">Panel admin</p>
+        <h1 class="title-xl">Pengguna</h1>
+        <p class="lede">Daftar akun yang terdaftar di toko, termasuk admin. Kata sandi tidak pernah ditampilkan di sini.</p>
+      </div>
+    </header>
+
+    <%- include('../partials/admin-nav') %>
+
+    <section class="card" aria-labelledby="users-title">
+      <div class="card-head">
+        <h2 id="users-title" class="card-title"><%= users.length %> akun terdaftar</h2>
+      </div>
+      <% if (users.length === 0) { %>
+      <div class="empty empty-sm">
+        <h3 class="empty-title">Belum ada pengguna</h3>
+        <p>Akun yang mendaftar lewat halaman buat akun akan muncul di sini.</p>
+      </div>
+      <% } else { %>
+      <table class="table">
+        <caption class="sr-only">Daftar pengguna terdaftar</caption>
+        <thead>
+          <tr>
+            <th scope="col">Nama</th>
+            <th scope="col">Email</th>
+            <th scope="col">Peran</th>
+            <th scope="col">Bergabung</th>
+            <th scope="col">Pesanan</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% users.forEach(function (u) { %>
+          <tr>
+            <td data-label="Nama"><%= u.name %></td>
+            <td data-label="Email"><%= u.email %></td>
+            <td data-label="Peran"><span class="status status-<%= u.role === 'admin' ? 'progress' : 'muted' %>"><span class="status-dot" aria-hidden="true"></span><%= u.role === 'admin' ? 'Admin' : 'Pembeli' %></span></td>
+            <td data-label="Bergabung"><%= formatDate(u.created_at) %></td>
+            <td data-label="Pesanan"><%= u.order_count %></td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+      <% } %>
+    </section>
+  </div>
+</main>
+<%- include('../partials/footer') %>

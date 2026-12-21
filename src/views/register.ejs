@@ -1,0 +1,35 @@
+<%- include('partials/head', { title }) %>
+<%- include('partials/header') %>
+<main id="konten" class="site-main">
+  <div class="container narrow">
+    <div class="auth-card card ticket">
+      <h1 class="title-lg">Buat akun</h1>
+      <p class="lede-sm">Satu akun untuk membuat pesanan dan memantau status top up kamu.</p>
+      <%- include('partials/flash') %>
+      <form action="/register" method="post" data-pending-label="Membuat akun...">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <input type="hidden" name="next" value="<%= next %>">
+        <div class="field">
+          <label class="field-label" for="name">Nama</label>
+          <input class="input" id="name" name="name" type="text" value="<%= values.name %>" autocomplete="name" required maxlength="60" placeholder="Nama yang tampil di pesanan">
+        </div>
+        <div class="field">
+          <label class="field-label" for="email">Email</label>
+          <input class="input" id="email" name="email" type="email" value="<%= values.email %>" autocomplete="email" required maxlength="120">
+        </div>
+        <div class="field">
+          <label class="field-label" for="password">Kata sandi</label>
+          <input class="input" id="password" name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="72" aria-describedby="password-hint">
+          <p class="field-hint" id="password-hint">Minimal 8 karakter.</p>
+        </div>
+        <div class="field">
+          <label class="field-label" for="confirm_password">Ulangi kata sandi</label>
+          <input class="input" id="confirm_password" name="confirm_password" type="password" autocomplete="new-password" required minlength="8" maxlength="72">
+        </div>
+        <button class="button button-primary button-block" type="submit">Buat akun</button>
+      </form>
+      <p class="auth-alt">Sudah punya akun? <a href="/login<%= next ? '?next=' + encodeURIComponent(next) : '' %>">Masuk</a></p>
+    </div>
+  </div>
+</main>
+<%- include('partials/footer') %>

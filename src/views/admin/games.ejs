@@ -1,0 +1,66 @@
+<%- include('../partials/head', { title }) %>
+<%- include('../partials/header') %>
+<main id="konten" class="site-main">
+  <div class="container">
+    <%- include('../partials/flash') %>
+    <header class="page-head">
+      <div>
+        <p class="kicker">Panel admin</p>
+        <h1 class="title-xl">Katalog game</h1>
+        <p class="lede">Game aktif dengan minimal satu nominal aktif akan tampil di katalog pembeli.</p>
+      </div>
+      <a class="button button-primary" href="/admin/games/new">Tambah game</a>
+    </header>
+
+    <%- include('../partials/admin-nav') %>
+
+    <section class="card" aria-labelledby="games-title">
+      <div class="card-head">
+        <h2 id="games-title" class="card-title"><%= games.length %> game di katalog admin</h2>
+      </div>
+      <% if (games.length === 0) { %>
+      <div class="empty empty-sm">
+        <h3 class="empty-title">Belum ada game di katalog</h3>
+        <p>Tambahkan game pertama, lalu isi nominalnya. Game akan tampil di beranda setelah punya nominal aktif.</p>
+        <a class="button button-primary button-small" href="/admin/games/new">Tambah game pertama</a>
+      </div>
+      <% } else { %>
+      <table class="table">
+        <caption class="sr-only">Daftar game di katalog</caption>
+        <thead>
+          <tr>
+            <th scope="col">Game</th>
+            <th scope="col">Kategori</th>
+            <th scope="col">Nominal</th>
+            <th scope="col">Mulai</th>
+            <th scope="col">Status</th>
+            <th scope="col"><span class="sr-only">Aksi</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% games.forEach(function (g) { %>
+          <tr>
+            <td data-label="Game"><a class="text-link" href="/admin/games/<%= g.id %>"><%= g.name %></a><span class="cell-sub"><%= g.slug %></span></td>
+            <td data-label="Kategori"><%= g.category %><span class="cell-sub"><%= g.publisher %></span></td>
+            <td data-label="Nominal"><%= g.active_item_count %> aktif<span class="cell-sub">dari <%= g.item_count %> nominal</span></td>
+            <td data-label="Mulai"><%= g.min_price ? rupiah(g.min_price) : '-' %></td>
+            <td data-label="Status"><span class="status status-<%= Number(g.active) === 1 ? 'done' : 'muted' %>"><span class="status-dot" aria-hidden="true"></span><%= Number(g.active) === 1 ? 'Aktif' : 'Nonaktif' %></span></td>
+            <td data-label="Aksi">
+              <div class="row-actions">
+                <a class="button button-ghost button-small" href="/admin/games/<%= g.id %>">Kelola</a>
+                <form action="/admin/games/<%= g.id %>/toggle" method="post">
+                  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                  <input type="hidden" name="back" value="/admin/games">
+                  <button class="button button-ghost button-small" type="submit"><%= Number(g.active) === 1 ? 'Nonaktifkan' : 'Aktifkan' %></button>
+                </form>
+              </div>
+            </td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+      <% } %>
+    </section>
+  </div>
+</main>
+<%- include('../partials/footer') %>

@@ -1,0 +1,6 @@
+<% if (typeof flash !== 'undefined' && flash) { %>
+  <div class="flash flash-<%= flash.type %>" role="<%= flash.type === 'err' ? 'alert' : 'status' %>">
+    <span class="flash-dot" aria-hidden="true"></span>
+    <span><%= flash.text %></span>
+  </div>
+<% } %>

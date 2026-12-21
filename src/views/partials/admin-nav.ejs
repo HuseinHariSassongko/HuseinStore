@@ -1,0 +1,9 @@
+<nav class="subnav" aria-label="Navigasi admin">
+  <ul>
+    <li><a href="/admin" class="<%= currentPath === '/admin' ? 'is-active' : '' %>" <%= currentPath === '/admin' ? 'aria-current="page"' : '' %>>Ringkasan</a></li>
+    <li><a href="/admin/orders" class="<%= currentPath.startsWith('/admin/orders') ? 'is-active' : '' %>" <%= currentPath.startsWith('/admin/orders') ? 'aria-current="page"' : '' %>>Pesanan</a></li>
+    <li><a href="/admin/games" class="<%= currentPath.startsWith('/admin/games') ? 'is-active' : '' %>" <%= currentPath.startsWith('/admin/games') ? 'aria-current="page"' : '' %>>Katalog game</a></li>
+    <li><a href="/admin/settings" class="<%= currentPath === '/admin/settings' ? 'is-active' : '' %>" <%= currentPath === '/admin/settings' ? 'aria-current="page"' : '' %>>Pengaturan</a></li>
+    <li><a href="/admin/users" class="<%= currentPath === '/admin/users' ? 'is-active' : '' %>" <%= currentPath === '/admin/users' ? 'aria-current="page"' : '' %>>Pengguna</a></li>
+  </ul>
+</nav>

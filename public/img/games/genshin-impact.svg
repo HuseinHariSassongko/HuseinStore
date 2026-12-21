@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+  <g fill="#fff">
+    <circle cx="160" cy="86" r="72" fill-opacity=".06"/>
+    <circle cx="160" cy="86" r="60" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2" stroke-dasharray="4 9"/>
+    <path d="M82 34 A16 16 0 1 0 102 56 A13 13 0 0 1 82 34 Z" fill-opacity=".75"/>
+    <path d="M62 122 C94 104 226 104 258 122 C240 136 202 146 160 148 C118 146 80 136 62 122 Z" fill-opacity=".75"/>
+    <path d="M92 125 C108 150 132 164 160 174 C188 164 212 150 228 125 C206 136 186 140 160 142 C134 140 114 136 92 125 Z" fill-opacity=".22" stroke="#fff" stroke-opacity=".7" stroke-width="3.5" stroke-linejoin="round"/>
+    <rect x="132" y="84" width="16" height="38" fill-opacity=".4" stroke="#fff" stroke-opacity=".9" stroke-width="3.5"/>
+    <rect x="172" y="84" width="16" height="38" fill-opacity=".4" stroke="#fff" stroke-opacity=".9" stroke-width="3.5"/>
+    <rect x="146" y="66" width="28" height="56" fill-opacity=".6" stroke="#fff" stroke-opacity=".95" stroke-width="3.5"/>
+    <polygon points="130,84 140,66 150,84" fill-opacity=".95"/>
+    <polygon points="170,84 180,66 190,84" fill-opacity=".95"/>
+    <polygon points="140,66 160,40 180,66" fill-opacity=".95"/>
+    <path d="M154 108 V98 A6 6 0 0 1 166 98 V108 Z" fill-opacity=".95"/>
+    <path d="M112 118 L120 102 L128 118 Z M192 118 L200 102 L208 118 Z" fill-opacity=".65"/>
+    <path d="M160 40 V26 L172 30 L160 34" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M34 84 C46 70 62 70 70 82 C74 90 62 96 56 90 C52 86 56 80 62 80" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M286 100 C274 86 258 86 250 98 C246 106 258 112 264 106 C268 102 264 96 258 96" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="3.5" stroke-linecap="round"/>
+    <polygon points="246,36 248,44 256,46 248,48 246,56 244,48 236,46 244,44" fill-opacity=".9"/>
+    <polygon points="70,56 72,61 77,63 72,65 70,70 68,65 63,63 68,61" fill-opacity=".7"/>
+  </g>
+</svg>

@@ -1,0 +1,89 @@
+<%- include('../partials/head', { title }) %>
+<%- include('../partials/header') %>
+<%
+  var allCount = 0;
+  statusOrder.forEach(function (s) { allCount += counts[s]; });
+%>
+<main id="konten" class="site-main">
+  <div class="container">
+    <%- include('../partials/flash') %>
+    <header class="page-head">
+      <div>
+        <p class="kicker">Panel admin</p>
+        <h1 class="title-xl">Pesanan</h1>
+        <p class="lede">Verifikasi laporan transfer, proses pesanan, lalu tandai selesai. Setiap perubahan tercatat di riwayat status.</p>
+      </div>
+    </header>
+
+    <%- include('../partials/admin-nav') %>
+
+    <nav class="chips" aria-label="Filter status pesanan">
+      <a class="chip <%= !status ? 'is-active' : '' %>" href="/admin/orders<%= qs({ q }) %>" <%= !status ? 'aria-current="true"' : '' %>>Semua <span class="chip-count"><%= allCount %></span></a>
+      <% statusOrder.forEach(function (s) { var m = statusMeta(s); %>
+      <a class="chip <%= status === s ? 'is-active' : '' %>" href="/admin/orders<%= qs({ status: s, q }) %>" <%= status === s ? 'aria-current="true"' : '' %>><%= m.label %> <span class="chip-count"><%= counts[s] %></span></a>
+      <% }) %>
+    </nav>
+
+    <form class="search search-compact" action="/admin/orders" method="get" role="search" aria-label="Cari pesanan">
+      <% if (status) { %><input type="hidden" name="status" value="<%= status %>"><% } %>
+      <label class="field-label" for="order-q">Cari pesanan</label>
+      <div class="search-row">
+        <input class="input" id="order-q" name="q" type="search" value="<%= q %>" placeholder="Kode pesanan, nama atau email pembeli, game" maxlength="60">
+        <button class="button button-ghost" type="submit">Cari</button>
+        <% if (q || status) { %><a class="button button-ghost" href="/admin/orders">Reset</a><% } %>
+      </div>
+    </form>
+
+    <section class="card" aria-labelledby="orders-title">
+      <div class="card-head">
+        <h2 id="orders-title" class="card-title"><%= total %> pesanan<%= status ? ' berstatus ' + statusMeta(status).label.toLowerCase() : '' %><%= q ? ' untuk "' + q + '"' : '' %></h2>
+      </div>
+      <% if (orders.length === 0) { %>
+      <div class="empty empty-sm">
+        <h3 class="empty-title"><%= (q || status) ? 'Tidak ada pesanan yang cocok' : 'Belum ada pesanan' %></h3>
+        <p><% if (q || status) { %>Ubah kata kunci atau pilih filter lain untuk melihat pesanan yang ada.<% } else { %>Pesanan dari pembeli akan muncul di sini setelah dibuat di halaman game.<% } %></p>
+        <% if (q || status) { %><a class="button button-primary button-small" href="/admin/orders">Tampilkan semua pesanan</a><% } %>
+      </div>
+      <% } else { %>
+      <table class="table">
+        <caption class="sr-only">Daftar pesanan</caption>
+        <thead>
+          <tr>
+            <th scope="col">Pesanan</th>
+            <th scope="col">Pembeli</th>
+            <th scope="col">Item</th>
+            <th scope="col">Total</th>
+            <th scope="col">Status</th>
+            <th scope="col"><span class="sr-only">Aksi</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% orders.forEach(function (o) { var meta = statusMeta(o.status); %>
+          <tr>
+            <td data-label="Pesanan"><a class="text-link" href="/admin/orders/<%= o.id %>"><%= o.code %></a><span class="cell-sub"><%= formatDate(o.created_at) %></span></td>
+            <td data-label="Pembeli"><%= o.user_name %><span class="cell-sub"><%= o.user_email %></span></td>
+            <td data-label="Item"><%= o.game_name %> · <%= o.item_name %><span class="cell-sub">ID <%= o.account_id %><% if (o.server_id) { %> · <%= o.server_id %><% } %></span></td>
+            <td data-label="Total"><%= rupiah(o.price) %></td>
+            <td data-label="Status"><span class="status status-<%= meta.tone %>"><span class="status-dot" aria-hidden="true"></span><%= meta.label %></span></td>
+            <td data-label="Aksi"><a class="button button-ghost button-small" href="/admin/orders/<%= o.id %>">Lihat</a></td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+      <% } %>
+    </section>
+
+    <% if (totalPages > 1) { %>
+    <nav class="pagination" aria-label="Halaman daftar pesanan">
+      <% if (page > 1) { %>
+        <a class="button button-ghost button-small" href="/admin/orders<%= qs({ status: status, q: q, page: page - 1 }) %>">Sebelumnya</a>
+      <% } %>
+      <p>Halaman <%= page %> dari <%= totalPages %></p>
+      <% if (page < totalPages) { %>
+        <a class="button button-ghost button-small" href="/admin/orders<%= qs({ status: status, q: q, page: page + 1 }) %>">Berikutnya</a>
+      <% } %>
+    </nav>
+    <% } %>
+  </div>
+</main>
+<%- include('../partials/footer') %>

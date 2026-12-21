@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+  <g fill="#fff">
+    <circle cx="160" cy="92" r="72" fill-opacity=".06"/>
+    <polygon points="160,34 218,62 160,90 102,62" fill-opacity=".78" stroke="#fff" stroke-opacity=".95" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="102,62 160,90 160,150 102,122" fill-opacity=".4" stroke="#fff" stroke-opacity=".95" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="160,90 218,62 218,122 160,150" fill-opacity=".18" stroke="#fff" stroke-opacity=".95" stroke-width="4" stroke-linejoin="round"/>
+    <ellipse cx="146" cy="54" rx="12" ry="6" fill-opacity=".95"/>
+    <ellipse cx="174" cy="54" rx="12" ry="6" fill-opacity=".95"/>
+    <ellipse cx="160" cy="72" rx="12" ry="6" fill-opacity=".95"/>
+    <polygon points="64,44 86,55 64,66 42,55" fill-opacity=".8"/>
+    <polygon points="42,55 64,66 64,90 42,79" fill-opacity=".45"/>
+    <polygon points="64,66 86,55 86,79 64,90" fill-opacity=".2"/>
+    <polygon points="256,108 278,119 256,130 234,119" fill-opacity=".7"/>
+    <polygon points="234,119 256,130 256,152 234,141" fill-opacity=".4"/>
+    <polygon points="256,130 278,119 278,141 256,152" fill-opacity=".18"/>
+    <path d="M50 132 C70 146 98 152 118 152 M270 50 C250 34 226 28 206 26" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-dasharray="6 8" stroke-linecap="round"/>
+    <polygon points="276,58 278,64 284,66 278,68 276,74 274,68 268,66 274,64" fill-opacity=".85"/>
+  </g>
+</svg>

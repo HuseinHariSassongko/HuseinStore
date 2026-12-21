@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+  <g fill="#fff">
+    <circle cx="160" cy="90" r="70" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="3"/>
+    <circle cx="160" cy="90" r="46" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="3" stroke-dasharray="14 10"/>
+    <path d="M44 58 V44 H58 M262 58 V44 H248 M44 122 V136 H58 M262 122 V136 H248" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="86,42 122,42 180,138 158,138" fill-opacity=".3"/>
+    <polygon points="234,42 198,42 140,138 162,138" fill-opacity=".3"/>
+    <polygon points="96,42 120,42 172,138 156,138" fill-opacity=".95"/>
+    <polygon points="224,42 200,42 148,138 164,138" fill-opacity=".95"/>
+    <path d="M160 12 V32 M160 148 V168 M82 90 H102 M218 90 H238" stroke="#fff" stroke-opacity=".75" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="160" cy="90" r="6" fill-opacity=".95"/>
+    <polygon points="52,148 54,154 60,156 54,158 52,164 50,158 44,156 50,154" fill-opacity=".8"/>
+  </g>
+</svg>

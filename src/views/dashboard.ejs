@@ -1,0 +1,50 @@
+<%- include('partials/head', { title }) %>
+<%- include('partials/header') %>
+<main id="konten" class="site-main">
+  <div class="container">
+    <%- include('partials/flash') %>
+    <header class="page-head">
+      <div>
+        <p class="kicker">Akun <%= user.email %></p>
+        <h1 class="title-xl">Pesanan saya</h1>
+        <p class="lede">Halo, <%= user.name %>. Pantau status pesanan dan lanjutkan pembayaran yang belum selesai di sini.</p>
+      </div>
+      <a class="button button-primary" href="/#katalog">Pilih game</a>
+    </header>
+
+    <dl class="mini-stats">
+      <div><dt>Total pesanan</dt><dd><%= orders.length %></dd></div>
+      <div><dt>Sedang berjalan</dt><dd><%= activeCount %></dd></div>
+      <div><dt>Selesai</dt><dd><%= completedCount %></dd></div>
+    </dl>
+
+    <% if (orders.length === 0) { %>
+    <div class="empty">
+      <h2 class="empty-title">Belum ada pesanan</h2>
+      <p>Pesanan yang kamu buat akan muncul di sini beserta status dan instruksi pembayarannya.</p>
+      <a class="button button-primary" href="/#katalog">Buka katalog game</a>
+    </div>
+    <% } else { %>
+    <h2 class="section-title-sm">Riwayat pesanan</h2>
+    <ul class="order-list">
+      <% orders.forEach(function (o) { var meta = statusMeta(o.status); %>
+      <li class="order-row card">
+        <div class="order-row-main">
+          <div class="order-row-top">
+            <span class="order-code"><%= o.code %></span>
+            <span class="status status-<%= meta.tone %>"><span class="status-dot" aria-hidden="true"></span><%= meta.label %></span>
+          </div>
+          <p class="order-title"><%= o.game_name %> · <%= o.item_name %></p>
+          <p class="order-meta">ID akun <%= o.account_id %><% if (o.server_id) { %> · <%= o.server_id %><% } %> · <%= formatDate(o.created_at) %></p>
+        </div>
+        <div class="order-row-side">
+          <strong class="order-price"><%= rupiah(o.price) %></strong>
+          <a class="button button-ghost button-small" href="/orders/<%= o.id %>">Lihat detail</a>
+        </div>
+      </li>
+      <% }) %>
+    </ul>
+    <% } %>
+  </div>
+</main>
+<%- include('partials/footer') %>

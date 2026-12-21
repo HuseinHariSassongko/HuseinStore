@@ -1,0 +1,24 @@
+﻿{
+  "name":  "husen-store",
+  "version":  "1.0.0",
+  "description":  "Husen Store - website top up game full stack dengan login admin dan user",
+    "type":  "module",
+    "main":  "server.js",
+    "scripts":  {
+                    "start":  "node server.js",
+                    "dev":  "node --watch server.js",
+                    "test:e2e":  "node scripts/e2e.mjs",
+                    "db:info":  "node scripts/db-info.mjs"
+                },
+    "engines":  {
+                    "node":  "\u003e=22.5"
+                },
+    "dependencies":  {
+                         "bcryptjs":  "^3.0.2",
+                         "ejs":  "^3.1.10",
+                         "express":  "^5.1.0"
+                     },
+    "devDependencies":  {
+                            "playwright":  "^1.54.0"
+                        }
+}

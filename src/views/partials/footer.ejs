@@ -1,0 +1,37 @@
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <p class="footer-name"><%= storeName %></p>
+      <p class="footer-note">Situs contoh untuk alur top up manual. Nama toko, katalog, harga, dan rekening di situs ini adalah data contoh, bukan layanan resmi penerbit game.</p>
+    </div>
+    <nav class="footer-links" aria-label="Tautan footer">
+      <a href="/#katalog">Katalog</a>
+      <% if (user) { %>
+        <% if (user.role === 'admin') { %>
+          <a href="/admin">Panel admin</a>
+        <% } else { %>
+          <a href="/dashboard">Pesanan saya</a>
+        <% } %>
+        <a href="/account">Akun</a>
+      <% } else { %>
+        <a href="/login">Masuk</a>
+        <a href="/register">Buat akun</a>
+      <% } %>
+    </nav>
+    <p class="footer-copy">&copy; <%= year %> <%= storeName %></p>
+  </div>
+</footer>
+
+<dialog class="dialog" id="confirm-dialog" aria-labelledby="confirm-title">
+  <form method="dialog" class="dialog-body">
+    <h2 class="dialog-title" id="confirm-title">Konfirmasi</h2>
+    <p class="dialog-message" data-confirm-message></p>
+    <div class="dialog-actions">
+      <button type="submit" value="cancel" class="button button-ghost" autofocus>Batal</button>
+      <button type="button" class="button button-danger" data-confirm-accept>Ya, lanjutkan</button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>

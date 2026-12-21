@@ -1,0 +1,124 @@
+<%- include('partials/head', { title }) %>
+<%- include('partials/header') %>
+<%
+  var selectedItem = null;
+  items.forEach(function (it) { if (Number(it.id) === selectedId) selectedItem = it; });
+%>
+<main id="konten" class="site-main">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Remah roti">
+      <ol>
+        <li><a href="/#katalog">Katalog</a></li>
+        <li aria-current="page"><%= game.name %></li>
+      </ol>
+    </nav>
+
+    <%- include('partials/flash') %>
+
+    <header class="game-head">
+      <% var coverImg = coverImage(game.slug); %>
+      <% if (coverImg) { %>
+      <span class="game-cover game-cover-lg cover-<%= game.slug %>"><img class="game-cover-img" src="<%= coverImg %>" alt="" decoding="async"></span>
+      <% } else if (hasCover(game.slug)) { %>
+      <span class="game-cover game-cover-lg cover-<%= game.slug %>" aria-hidden="true"><span class="game-cover-art"></span></span>
+      <% } else { %>
+      <span class="monogram monogram-lg tint-<%= (game.id % 3) + 1 %>" aria-hidden="true"><%= initials(game.name) %></span>
+      <% } %>
+      <div class="game-head-text">
+        <p class="kicker"><%= game.category %> · <%= game.publisher %></p>
+        <h1 class="title-xl"><%= game.name %></h1>
+        <p class="lede"><%= game.description %></p>
+        <dl class="facts">
+          <div><dt>Mata uang</dt><dd><%= game.currency_label %></dd></div>
+          <div><dt>Pilihan nominal</dt><dd><%= items.length %> nominal</dd></div>
+          <% if (Number(game.requires_server) === 1) { %>
+          <div><dt>Kolom tambahan</dt><dd><%= game.server_label %></dd></div>
+          <% } %>
+        </dl>
+      </div>
+    </header>
+
+    <% if (items.length === 0) { %>
+    <div class="empty">
+      <h2 class="empty-title">Nominal belum tersedia</h2>
+      <p>Admin belum mengaktifkan nominal untuk game ini. Kembali ke katalog untuk memilih game lain.</p>
+      <a class="button button-primary" href="/#katalog">Kembali ke katalog</a>
+    </div>
+    <% } else { %>
+    <div class="buy-layout">
+      <form class="buy-form card" action="/game/<%= game.slug %>/orders" method="post" data-pending-label="Membuat pesanan...">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+        <% if (formError) { %>
+        <div class="form-error" role="alert"><%= formError %></div>
+        <% } %>
+
+        <fieldset class="field-group" <% if (errors.item) { %>aria-describedby="err-item"<% } %>>
+          <legend class="field-legend">Pilih nominal <%= game.currency_label %></legend>
+          <div class="nominal-grid">
+            <% items.forEach(function (it) { %>
+            <label class="nominal">
+              <input type="radio" name="item_id" value="<%= it.id %>" <%= Number(it.id) === selectedId ? 'checked' : '' %> data-item-name="<%= it.name %>" data-item-price="<%= rupiah(it.price) %>">
+              <span class="nominal-text">
+                <span class="nominal-name"><%= it.name %></span>
+                <span class="nominal-price"><%= rupiah(it.price) %></span>
+              </span>
+            </label>
+            <% }) %>
+          </div>
+          <% if (errors.item) { %><p class="field-error" id="err-item"><%= errors.item %></p><% } %>
+          <p class="field-hint">Harga contoh untuk demo, bukan harga resmi penerbit.</p>
+        </fieldset>
+
+        <div class="field">
+          <label class="field-label" for="account_id">ID Akun</label>
+          <input class="input" id="account_id" name="account_id" type="text" value="<%= form.accountId %>" required maxlength="64" autocomplete="off" placeholder="Tulis ID akun di sini" aria-describedby="account-hint<%= errors.account ? ' err-account' : '' %>" <%= errors.account ? 'aria-invalid="true"' : '' %>>
+          <p class="field-hint" id="account-hint"><%= game.account_hint ? game.account_hint + '.' : 'Tulis ID akun yang akan menerima ' + game.currency_label + '.' %></p>
+          <% if (errors.account) { %><p class="field-error" id="err-account"><%= errors.account %></p><% } %>
+        </div>
+
+        <% if (Number(game.requires_server) === 1) { %>
+        <div class="field">
+          <label class="field-label" for="server_id"><%= game.server_label %></label>
+          <input class="input" id="server_id" name="server_id" type="text" value="<%= form.serverId %>" required maxlength="40" autocomplete="off" placeholder="Tulis <%= game.server_label %> di sini" aria-describedby="server-hint<%= errors.server ? ' err-server' : '' %>" <%= errors.server ? 'aria-invalid="true"' : '' %>>
+          <p class="field-hint" id="server-hint"><%= game.server_hint ? game.server_hint + '.' : 'Isi ' + game.server_label + ' sesuai akun game kamu.' %></p>
+          <% if (errors.server) { %><p class="field-error" id="err-server"><%= errors.server %></p><% } %>
+        </div>
+        <% } %>
+
+        <% if (user) { %>
+          <button class="button button-primary button-block" type="submit">Buat pesanan</button>
+          <p class="field-hint">Pesanan masuk berstatus menunggu pembayaran. Instruksi transfer muncul di halaman berikutnya.</p>
+        <% } else { %>
+          <div class="login-callout">
+            <p><strong>Masuk dulu untuk membuat pesanan.</strong> Setelah masuk, kamu kembali ke halaman ini untuk mengisi formulir.</p>
+            <div class="action-row">
+              <a class="button button-primary" href="/login?next=<%= encodeURIComponent('/game/' + game.slug) %>">Masuk untuk memesan</a>
+              <a class="button button-ghost" href="/register?next=<%= encodeURIComponent('/game/' + game.slug) %>">Buat akun baru</a>
+            </div>
+          </div>
+        <% } %>
+      </form>
+
+      <aside class="summary card" aria-label="Ringkasan pesanan">
+        <div class="summary-inner">
+          <h2 class="summary-title">Ringkasan</h2>
+          <dl class="summary-list">
+            <div><dt>Game</dt><dd><%= game.name %></dd></div>
+            <div><dt>Nominal</dt><dd data-summary-item><%= selectedItem ? selectedItem.name : '' %></dd></div>
+            <div><dt>ID Akun</dt><dd class="summary-muted">Diisi di formulir</dd></div>
+          </dl>
+          <div class="perf" aria-hidden="true"></div>
+          <div class="summary-total">
+            <span>Total</span>
+            <strong data-summary-price><%= selectedItem ? rupiah(selectedItem.price) : '' %></strong>
+          </div>
+          <p class="summary-note">Bayar lewat transfer bank, lalu lapor di halaman pesanan. Admin memverifikasi sebelum diproses.</p>
+          <p class="summary-sample">Harga contoh, bukan harga resmi penerbit.</p>
+        </div>
+      </aside>
+    </div>
+    <% } %>
+  </div>
+</main>
+<%- include('partials/footer') %>

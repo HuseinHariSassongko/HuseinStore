@@ -1,0 +1,116 @@
+<%- include('../partials/head', { title }) %>
+<%- include('../partials/header') %>
+<main id="konten" class="site-main">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Remah roti">
+      <ol>
+        <li><a href="/admin/games">Katalog game</a></li>
+        <li aria-current="page"><%= game.name %></li>
+      </ol>
+    </nav>
+    <%- include('../partials/flash') %>
+    <header class="page-head">
+      <div>
+        <p class="kicker">Panel admin · <%= game.slug %></p>
+        <h1 class="title-xl"><%= game.name %></h1>
+        <p class="lede"><%= game.publisher %> · <%= game.category %> · <%= game.currency_label %></p>
+      </div>
+      <div class="page-actions">
+        <span class="status status-<%= Number(game.active) === 1 ? 'done' : 'muted' %>"><span class="status-dot" aria-hidden="true"></span><%= Number(game.active) === 1 ? 'Aktif' : 'Nonaktif' %></span>
+        <% if (Number(game.active) === 1) { %>
+          <a class="button button-ghost button-small" href="/game/<%= game.slug %>">Lihat halaman publik</a>
+        <% } %>
+        <form action="/admin/games/<%= game.id %>/toggle" method="post">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <input type="hidden" name="back" value="/admin/games/<%= game.id %>">
+          <button class="button button-ghost button-small" type="submit"><%= Number(game.active) === 1 ? 'Nonaktifkan game' : 'Aktifkan game' %></button>
+        </form>
+        <form action="/admin/games/<%= game.id %>/delete" method="post" data-confirm="Hapus game <%= game.name %> dari katalog? Nominal di dalamnya ikut terhapus. Game yang sudah punya pesanan tidak bisa dihapus." data-confirm-title="Hapus game" data-confirm-accept-label="Ya, hapus game">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <button class="button button-danger-ghost button-small" type="submit">Hapus game</button>
+        </form>
+      </div>
+    </header>
+
+    <%- include('../partials/admin-nav') %>
+
+    <form class="card form-card" action="/admin/games/<%= game.id %>" method="post" data-pending-label="Menyimpan...">
+      <h2 class="card-title">Detail game</h2>
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <%- include('_game-fields', { values }) %>
+      <div class="action-row">
+        <button class="button button-primary" type="submit">Simpan detail</button>
+        <a class="button button-ghost" href="/admin/games">Kembali ke katalog</a>
+      </div>
+    </form>
+
+    <section class="card" id="nominal" aria-labelledby="items-title">
+      <div class="card-head">
+        <div>
+          <h2 id="items-title" class="card-title">Nominal</h2>
+          <p class="field-hint">Nonaktifkan nominal untuk menyembunyikannya dari pembeli tanpa menghapus riwayat pesanan.</p>
+        </div>
+      </div>
+
+      <% if (items.length === 0) { %>
+      <div class="empty empty-sm">
+        <h3 class="empty-title">Belum ada nominal</h3>
+        <p>Tambahkan minimal satu nominal aktif agar game tampil di katalog pembeli.</p>
+      </div>
+      <% } else { %>
+      <ul class="item-list">
+        <% items.forEach(function (it) { %>
+        <li class="item-row" id="item-<%= it.id %>">
+          <div class="item-row-main">
+            <p class="item-name"><%= it.name %></p>
+            <p class="item-meta"><%= rupiah(it.price) %> · <%= it.order_count %> pesanan · <span class="status status-<%= Number(it.active) === 1 ? 'done' : 'muted' %>"><span class="status-dot" aria-hidden="true"></span><%= Number(it.active) === 1 ? 'Aktif' : 'Nonaktif' %></span></p>
+          </div>
+          <div class="item-row-actions">
+            <details class="disclosure disclosure-inline">
+              <summary>Ubah</summary>
+              <form action="/admin/items/<%= it.id %>" method="post" class="disclosure-body" data-pending-label="Menyimpan...">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <div class="field">
+                  <label class="field-label" for="item-name-<%= it.id %>">Nama nominal</label>
+                  <input class="input" id="item-name-<%= it.id %>" name="name" type="text" value="<%= it.name %>" required maxlength="60">
+                </div>
+                <div class="field">
+                  <label class="field-label" for="item-price-<%= it.id %>">Harga (Rupiah)</label>
+                  <input class="input" id="item-price-<%= it.id %>" name="price" type="number" value="<%= it.price %>" min="1000" max="100000000" step="1" inputmode="numeric" required>
+                </div>
+                <button class="button button-primary button-small" type="submit">Simpan nominal</button>
+              </form>
+            </details>
+            <form action="/admin/items/<%= it.id %>/toggle" method="post">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <input type="hidden" name="back" value="/admin/games/<%= game.id %>">
+              <button class="button button-ghost button-small" type="submit"><%= Number(it.active) === 1 ? 'Nonaktifkan' : 'Aktifkan' %></button>
+            </form>
+            <form action="/admin/items/<%= it.id %>/delete" method="post" data-confirm="Hapus nominal <%= it.name %>? Tindakan ini tidak bisa dibatalkan." data-confirm-title="Hapus nominal" data-confirm-accept-label="Ya, hapus nominal">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <button class="button button-danger-ghost button-small" type="submit">Hapus</button>
+            </form>
+          </div>
+        </li>
+        <% }) %>
+      </ul>
+      <% } %>
+
+      <div class="perf" aria-hidden="true"></div>
+      <h3 class="subheading">Tambah nominal</h3>
+      <form class="inline-form" action="/admin/games/<%= game.id %>/items" method="post" data-pending-label="Menambah...">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <div class="field">
+          <label class="field-label" for="new-item-name">Nama nominal</label>
+          <input class="input" id="new-item-name" name="name" type="text" required maxlength="60" placeholder="Contoh: 86 Diamond">
+        </div>
+        <div class="field">
+          <label class="field-label" for="new-item-price">Harga (Rupiah)</label>
+          <input class="input" id="new-item-price" name="price" type="number" min="1000" max="100000000" step="1" inputmode="numeric" required placeholder="22000">
+        </div>
+        <button class="button button-primary" type="submit">Tambah nominal</button>
+      </form>
+    </section>
+  </div>
+</main>
+<%- include('../partials/footer') %>

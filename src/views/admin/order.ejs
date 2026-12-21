@@ -1,0 +1,140 @@
+<%- include('../partials/head', { title }) %>
+<%- include('../partials/header') %>
+<%
+  var meta = statusMeta(order.status);
+  var canReject = (order.status === 'awaiting_verification' || order.status === 'processing');
+%>
+<main id="konten" class="site-main">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Remah roti">
+      <ol>
+        <li><a href="/admin/orders">Daftar pesanan</a></li>
+        <li aria-current="page"><%= order.code %></li>
+      </ol>
+    </nav>
+
+    <%- include('../partials/flash') %>
+
+    <header class="page-head order-head">
+      <div>
+        <p class="kicker">Panel admin · Pesanan <%= order.code %></p>
+        <h1 class="title-xl"><%= order.game_name %></h1>
+        <p class="lede"><%= order.item_name %> untuk ID akun <%= order.account_id %><% if (order.server_id) { %>, <%= order.server_id %><% } %>.</p>
+      </div>
+      <span class="status status-<%= meta.tone %> status-lg"><span class="status-dot" aria-hidden="true"></span><%= meta.label %></span>
+    </header>
+
+    <%- include('../partials/admin-nav') %>
+
+    <div class="order-layout">
+      <div class="order-main">
+        <% if (order.status === 'awaiting_verification') { %>
+        <section class="card pay-card" aria-labelledby="act-title">
+          <h2 id="act-title" class="card-title">Verifikasi pembayaran</h2>
+          <p>Cocokkan mutasi rekening dengan data berikut. Jika dana sudah masuk, verifikasi agar pesanan masuk antrean proses.</p>
+          <% if (payment.isSample) { %><p class="notice notice-warn">Rekening pembayaran masih data contoh. Atur rekening toko yang sebenarnya di menu Pengaturan.</p><% } %>
+          <dl class="pay-details">
+            <div><dt>Bank</dt><dd><%= payment.bankName %></dd></div>
+            <div><dt>Nomor rekening</dt><dd class="pay-number"><%= payment.accountNumber %></dd></div>
+            <div><dt>Atas nama</dt><dd><%= payment.accountHolder %></dd></div>
+            <div><dt>Jumlah transfer</dt><dd class="pay-number"><%= rupiah(order.price) %></dd></div>
+            <div><dt>Berita transfer</dt><dd><%= order.code %></dd></div>
+          </dl>
+          <div class="action-row">
+            <form action="/admin/orders/<%= order.id %>/verify" method="post" data-pending-label="Memverifikasi...">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <button class="button button-primary" type="submit">Verifikasi pembayaran &amp; proses</button>
+            </form>
+          </div>
+        </section>
+        <% } else if (order.status === 'processing') { %>
+        <section class="card pay-card" aria-labelledby="act-title">
+          <h2 id="act-title" class="card-title">Proses pesanan</h2>
+          <p>Pembayaran sudah diverifikasi. Kirim <strong><%= order.item_name %></strong> ke ID akun <strong><%= order.account_id %></strong><% if (order.server_id) { %> (<%= order.server_id %>)<% } %>, lalu tandai selesai.</p>
+          <div class="action-row">
+            <form action="/admin/orders/<%= order.id %>/complete" method="post" data-pending-label="Menyimpan...">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <button class="button button-primary" type="submit">Tandai selesai</button>
+            </form>
+          </div>
+        </section>
+        <% } else if (order.status === 'pending') { %>
+        <section class="card state-card" aria-labelledby="act-title">
+          <h2 id="act-title" class="card-title">Belum ada laporan transfer</h2>
+          <p>Pembeli belum menekan tombol "Saya sudah transfer". Admin belum bisa memverifikasi pembayaran. Minta pembeli menyelesaikan pembayaran, lalu memuat ulang halaman ini.</p>
+        </section>
+        <% } else if (order.status === 'completed') { %>
+        <section class="card state-card" aria-labelledby="act-title">
+          <h2 id="act-title" class="card-title">Pesanan selesai</h2>
+          <p>Pesanan ini sudah ditandai selesai. Tidak ada tindakan lanjutan yang diperlukan.</p>
+        </section>
+        <% } else if (order.status === 'rejected') { %>
+        <section class="card state-card state-bad" aria-labelledby="act-title">
+          <h2 id="act-title" class="card-title">Pesanan ditolak</h2>
+          <p><strong>Alasan:</strong> <%= order.reject_reason || 'Tidak disebutkan.' %></p>
+        </section>
+        <% } else { %>
+        <section class="card state-card" aria-labelledby="act-title">
+          <h2 id="act-title" class="card-title">Pesanan dibatalkan</h2>
+          <p>Pembeli membatalkan pesanan sebelum membayar. Tidak ada tindakan yang diperlukan.</p>
+        </section>
+        <% } %>
+
+        <% if (canReject) { %>
+        <details class="disclosure card">
+          <summary>Tolak pesanan ini</summary>
+          <form action="/admin/orders/<%= order.id %>/reject" method="post" class="disclosure-body" data-confirm="Tolak pesanan ini? Alasan penolakan akan terlihat oleh pembeli." data-confirm-title="Tolak pesanan" data-confirm-accept-label="Ya, tolak pesanan" data-pending-label="Menolak...">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <div class="field">
+              <label class="field-label" for="reason">Alasan penolakan (dilihat pembeli)</label>
+              <textarea class="input textarea" id="reason" name="reason" rows="3" maxlength="200" required placeholder="Contoh: Dana transfer tidak ditemukan di mutasi rekening." aria-describedby="reason-hint"></textarea>
+              <p class="field-hint" id="reason-hint">3 sampai 200 karakter. Pesanan yang ditolak tidak bisa dikembalikan ke status sebelumnya.</p>
+            </div>
+            <button class="button button-danger" type="submit">Tolak pesanan</button>
+          </form>
+        </details>
+        <% } %>
+
+        <section class="card" aria-labelledby="timeline-title">
+          <h2 id="timeline-title" class="card-title">Riwayat status</h2>
+          <ol class="timeline">
+            <% events.forEach(function (e) { var em = statusMeta(e.status); %>
+            <li class="timeline-item">
+              <span class="status-dot status-dot-<%= em.tone %>" aria-hidden="true"></span>
+              <div>
+                <p class="timeline-status"><%= em.label %></p>
+                <p class="timeline-note"><%= e.note %></p>
+                <p class="timeline-time"><%= formatDate(e.created_at) %></p>
+              </div>
+            </li>
+            <% }) %>
+          </ol>
+        </section>
+      </div>
+
+      <aside class="order-side" aria-label="Rincian pesanan dan pembeli">
+        <div class="card summary">
+          <div class="summary-inner">
+            <h2 class="summary-title">Pembeli</h2>
+            <dl class="summary-list">
+              <div><dt>Nama</dt><dd><%= order.user_name %></dd></div>
+              <div><dt>Email</dt><dd><%= order.user_email %></dd></div>
+              <div><dt>ID Akun</dt><dd><%= order.account_id %></dd></div>
+              <% if (order.server_id) { %><div><dt>Server / Zone</dt><dd><%= order.server_id %></dd></div><% } %>
+              <div><dt>Nominal</dt><dd><%= order.item_name %></dd></div>
+              <div><dt>Dibuat</dt><dd><%= formatDate(order.created_at) %></dd></div>
+              <div><dt>Diperbarui</dt><dd><%= formatDate(order.updated_at) %></dd></div>
+            </dl>
+            <div class="perf" aria-hidden="true"></div>
+            <div class="summary-total"><span>Total</span><strong><%= rupiah(order.price) %></strong></div>
+            <div class="action-row">
+              <a class="button button-ghost button-small" href="/orders/<%= order.id %>">Lihat halaman pembeli</a>
+              <a class="button button-ghost button-small" href="/admin/orders">Semua pesanan</a>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+<%- include('../partials/footer') %>

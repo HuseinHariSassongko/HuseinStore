@@ -1,0 +1,26 @@
+<%- include('partials/head', { title }) %>
+<%- include('partials/header') %>
+<main id="konten" class="site-main">
+  <div class="container narrow">
+    <div class="auth-card card ticket">
+      <h1 class="title-lg">Masuk ke akun</h1>
+      <p class="lede-sm">Masuk untuk membuat pesanan, memantau status, atau membuka panel admin.</p>
+      <%- include('partials/flash') %>
+      <form action="/login" method="post" data-pending-label="Memeriksa...">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <input type="hidden" name="next" value="<%= next %>">
+        <div class="field">
+          <label class="field-label" for="email">Email</label>
+          <input class="input" id="email" name="email" type="email" value="<%= email %>" autocomplete="email" required maxlength="120">
+        </div>
+        <div class="field">
+          <label class="field-label" for="password">Kata sandi</label>
+          <input class="input" id="password" name="password" type="password" autocomplete="current-password" required maxlength="72">
+        </div>
+        <button class="button button-primary button-block" type="submit">Masuk</button>
+      </form>
+      <p class="auth-alt">Belum punya akun? <a href="/register<%= next ? '?next=' + encodeURIComponent(next) : '' %>">Buat akun baru</a></p>
+    </div>
+  </div>
+</main>
+<%- include('partials/footer') %>

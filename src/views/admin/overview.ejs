@@ -1,0 +1,103 @@
+<%- include('../partials/head', { title }) %>
+<%- include('../partials/header') %>
+<main id="konten" class="site-main">
+  <div class="container">
+    <%- include('../partials/flash') %>
+    <header class="page-head">
+      <div>
+        <p class="kicker">Panel admin</p>
+        <h1 class="title-xl">Ringkasan toko</h1>
+        <p class="lede">Angka di bawah dihitung langsung dari pesanan dan pengguna yang tersimpan di basis data.</p>
+      </div>
+      <a class="button button-primary" href="/admin/orders?status=awaiting_verification">Pesanan perlu verifikasi</a>
+    </header>
+
+    <%- include('../partials/admin-nav') %>
+
+    <% if (usingDefaultPassword) { %>
+    <div class="notice notice-warn" role="status">
+      <p><strong>Kata sandi admin masih bawaan.</strong> Ganti sebelum toko dipakai publik. <a href="/account">Buka pengaturan akun</a></p>
+    </div>
+    <% } %>
+
+    <section class="stat-grid" aria-label="Ringkasan angka toko">
+      <article class="stat-card stat-focal">
+        <p class="stat-label">Menunggu verifikasi</p>
+        <p class="stat-value"><%= counts.awaiting_verification %></p>
+        <p class="stat-note">Pembeli sudah melaporkan transfer, belum dicek admin.</p>
+        <a class="button button-primary button-small" href="/admin/orders?status=awaiting_verification">Periksa sekarang</a>
+      </article>
+      <article class="stat-card">
+        <p class="stat-label">Belum dibayar</p>
+        <p class="stat-value"><%= counts.pending %></p>
+        <a class="text-link" href="/admin/orders?status=pending">Lihat tagihan</a>
+      </article>
+      <article class="stat-card">
+        <p class="stat-label">Sedang diproses</p>
+        <p class="stat-value"><%= counts.processing %></p>
+        <a class="text-link" href="/admin/orders?status=processing">Lihat antrean</a>
+      </article>
+      <article class="stat-card">
+        <p class="stat-label">Selesai</p>
+        <p class="stat-value"><%= counts.completed %></p>
+        <a class="text-link" href="/admin/orders?status=completed">Lihat riwayat</a>
+      </article>
+      <article class="stat-card">
+        <p class="stat-label">Omzet selesai</p>
+        <p class="stat-value stat-money"><%= rupiah(revenue) %></p>
+        <p class="stat-note">Jumlah harga pesanan berstatus selesai.</p>
+      </article>
+      <article class="stat-card">
+        <p class="stat-label">Pengguna terdaftar</p>
+        <p class="stat-value"><%= userCount %></p>
+        <a class="text-link" href="/admin/users">Lihat pengguna</a>
+      </article>
+      <article class="stat-card">
+        <p class="stat-label">Game aktif</p>
+        <p class="stat-value"><%= activeGames %></p>
+        <a class="text-link" href="/admin/games">Kelola katalog</a>
+      </article>
+    </section>
+
+    <section class="card" aria-labelledby="recent-title">
+      <div class="card-head">
+        <h2 id="recent-title" class="card-title">Pesanan terbaru</h2>
+        <a class="text-link" href="/admin/orders">Semua pesanan</a>
+      </div>
+      <% if (recentOrders.length === 0) { %>
+      <div class="empty empty-sm">
+        <h3 class="empty-title">Belum ada pesanan masuk</h3>
+        <p>Pesanan dari pembeli akan muncul di sini. Pastikan katalog sudah berisi game dan nominal aktif.</p>
+        <a class="button button-primary button-small" href="/admin/games">Buka katalog admin</a>
+      </div>
+      <% } else { %>
+      <table class="table">
+        <caption class="sr-only">Enam pesanan terbaru</caption>
+        <thead>
+          <tr>
+            <th scope="col">Pesanan</th>
+            <th scope="col">Pembeli</th>
+            <th scope="col">Item</th>
+            <th scope="col">Total</th>
+            <th scope="col">Status</th>
+            <th scope="col"><span class="sr-only">Aksi</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% recentOrders.forEach(function (o) { var meta = statusMeta(o.status); %>
+          <tr>
+            <td data-label="Pesanan"><a class="text-link" href="/admin/orders/<%= o.id %>"><%= o.code %></a><span class="cell-sub"><%= formatDate(o.created_at) %></span></td>
+            <td data-label="Pembeli"><%= o.user_name %><span class="cell-sub"><%= o.user_email %></span></td>
+            <td data-label="Item"><%= o.game_name %> · <%= o.item_name %></td>
+            <td data-label="Total"><%= rupiah(o.price) %></td>
+            <td data-label="Status"><span class="status status-<%= meta.tone %>"><span class="status-dot" aria-hidden="true"></span><%= meta.label %></span></td>
+            <td data-label="Aksi"><a class="button button-ghost button-small" href="/admin/orders/<%= o.id %>">Lihat</a></td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+      <% } %>
+    </section>
+  </div>
+</main>
+<%- include('../partials/footer') %>

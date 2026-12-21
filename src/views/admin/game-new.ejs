@@ -1,0 +1,32 @@
+<%- include('../partials/head', { title }) %>
+<%- include('../partials/header') %>
+<main id="konten" class="site-main">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Remah roti">
+      <ol>
+        <li><a href="/admin/games">Katalog game</a></li>
+        <li aria-current="page">Tambah game</li>
+      </ol>
+    </nav>
+    <%- include('../partials/flash') %>
+    <header class="page-head">
+      <div>
+        <p class="kicker">Panel admin</p>
+        <h1 class="title-xl">Tambah game</h1>
+        <p class="lede">Isi detail game lebih dulu. Setelah tersimpan, tambahkan minimal satu nominal agar game tampil di katalog pembeli.</p>
+      </div>
+    </header>
+
+    <%- include('../partials/admin-nav') %>
+
+    <form class="card form-card" action="/admin/games" method="post" data-pending-label="Menyimpan...">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <%- include('_game-fields', { values }) %>
+      <div class="action-row">
+        <button class="button button-primary" type="submit">Simpan &amp; kelola nominal</button>
+        <a class="button button-ghost" href="/admin/games">Batal</a>
+      </div>
+    </form>
+  </div>
+</main>
+<%- include('../partials/footer') %>

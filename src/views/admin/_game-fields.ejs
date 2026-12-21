@@ -1,0 +1,62 @@
+<div class="field-grid">
+  <div class="field">
+    <label class="field-label" for="name">Nama game</label>
+    <input class="input" id="name" name="name" type="text" value="<%= values.name %>" required maxlength="80" placeholder="Contoh: Mobile Legends: Bang Bang">
+  </div>
+  <div class="field">
+    <label class="field-label" for="publisher">Penerbit</label>
+    <input class="input" id="publisher" name="publisher" type="text" value="<%= values.publisher %>" required maxlength="80" placeholder="Contoh: Moonton">
+  </div>
+  <div class="field">
+    <label class="field-label" for="category">Kategori</label>
+    <input class="input" id="category" name="category" type="text" value="<%= values.category %>" required maxlength="40" list="category-options" placeholder="Contoh: MOBA">
+    <datalist id="category-options">
+      <option value="MOBA"></option>
+      <option value="Battle Royale"></option>
+      <option value="RPG"></option>
+      <option value="FPS"></option>
+      <option value="Sandbox"></option>
+      <option value="Platform"></option>
+    </datalist>
+  </div>
+  <div class="field">
+    <label class="field-label" for="currency_label">Mata uang</label>
+    <input class="input" id="currency_label" name="currency_label" type="text" value="<%= values.currency_label %>" required maxlength="40" placeholder="Contoh: Diamond">
+  </div>
+  <div class="field">
+    <label class="field-label" for="sort_order">Urutan tampil</label>
+    <input class="input" id="sort_order" name="sort_order" type="number" value="<%= values.sort_order %>" min="0" max="999" step="1" inputmode="numeric" aria-describedby="sort-hint">
+    <p class="field-hint" id="sort-hint">Angka kecil tampil lebih dulu di katalog.</p>
+  </div>
+  <div class="field field-check">
+    <label class="check-label" for="requires_server">
+      <input type="checkbox" id="requires_server" name="requires_server" value="1" <%= Number(values.requires_server) === 1 ? 'checked' : '' %>>
+      <span>Minta kolom tambahan saat memesan</span>
+    </label>
+    <p class="field-hint">Aktifkan jika pembeli perlu mengisi Zone ID atau Server, misalnya Mobile Legends atau Genshin Impact.</p>
+  </div>
+</div>
+
+<div class="field">
+  <label class="field-label" for="description">Deskripsi</label>
+  <textarea class="input textarea" id="description" name="description" rows="3" required maxlength="500" aria-describedby="description-hint" placeholder="Jelaskan apa yang diisi ulang dan data apa yang perlu disiapkan pembeli."><%= values.description %></textarea>
+  <p class="field-hint" id="description-hint">10 sampai 500 karakter. Tampil di kartu katalog dan halaman game.</p>
+</div>
+
+<div class="field-grid">
+  <div class="field">
+    <label class="field-label" for="account_hint">Petunjuk ID akun</label>
+    <input class="input" id="account_hint" name="account_hint" type="text" value="<%= values.account_hint %>" maxlength="100" placeholder="Contoh: User ID Mobile Legends, contoh: 1234567890" aria-describedby="account-hint-help">
+    <p class="field-hint" id="account-hint-help">Muncul di bawah kolom ID Akun.</p>
+  </div>
+  <div class="field">
+    <label class="field-label" for="server_label">Label kolom tambahan</label>
+    <input class="input" id="server_label" name="server_label" type="text" value="<%= values.server_label %>" maxlength="30" placeholder="Zone ID atau Server" aria-describedby="server-label-help">
+    <p class="field-hint" id="server-label-help">Dipakai hanya jika kolom tambahan diminta.</p>
+  </div>
+  <div class="field">
+    <label class="field-label" for="server_hint">Petunjuk kolom tambahan</label>
+    <input class="input" id="server_hint" name="server_hint" type="text" value="<%= values.server_hint %>" maxlength="80" placeholder="Contoh: 1234" aria-describedby="server-hint-help">
+    <p class="field-hint" id="server-hint-help">Contoh isian yang benar untuk pembeli.</p>
+  </div>
+</div>
